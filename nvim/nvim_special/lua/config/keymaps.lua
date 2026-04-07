@@ -172,3 +172,86 @@ map("n", "<leader>cpp", "<cmd>w<cr><cmd>!g++ -std=gnu++20 % -O2 -o %:r && ./%:r<
 -- Shell escape
 ------------------------------------------------------------
 map("n", "<leader>!", "<cmd>!<space>", { noremap = true })
+
+local map = vim.keymap.set
+local opts = { noremap = true, silent = true }
+
+------------------------------------------------------------
+-- 1. Register & Clipboard Safety
+------------------------------------------------------------
+-- Send deleted characters/lines to the blackhole register (don't overwrite paste buffer)
+map({ "n", "v" }, "x", '"_x')
+map({ "n", "v" }, "<leader>d", '"_d')
+
+-- System Clipboard interaction
+map({ "n", "v" }, "<leader>y", '"+y', { desc = "Copy to system clipboard" })
+map("n", "<leader>Y", '"+Y', { desc = "Copy line to system clipboard" })
+map({ "n", "v" }, "<leader>p", '"+p', { desc = "Paste from system clipboard" })
+
+------------------------------------------------------------
+-- 2. Navigation & Window Management
+------------------------------------------------------------
+-- Quick Select All
+map("n", "<leader>a", "ggVG", { desc = "Select entire document" })
+
+-- Better split navigation
+map("n", "sh", "<C-w>h", { desc = "Go to left window" })
+map("n", "sj", "<C-w>j", { desc = "Go to bottom window" })
+map("n", "sk", "<C-w>k", { desc = "Go to top window" })
+map("n", "sl", "<C-w>l", { desc = "Go to right window" })
+
+-- Fast Tab switching
+map("n", "<Tab>", "<cmd>tabnext<cr>", { desc = "Next tab" })
+map("n", "<S-Tab>", "<cmd>tabprev<cr>", { desc = "Previous tab" })
+
+------------------------------------------------------------
+-- 3. File Control
+------------------------------------------------------------
+map("n", "<leader>w", "<cmd>w<cr>", { desc = "Save current file" })
+map("n", "<leader>q", "<cmd>confirm q<cr>", { desc = "Quit current window" })
+
+------------------------------------------------------------
+-- 4. [The Pro Runner] Compile and Run C++/C
+------------------------------------------------------------
+map("n", "<leader>x", function()
+  -- Ensure the file is saved before execution
+  vim.cmd("silent! write")
+
+  -- Define file paths and variables
+  local file_path = vim.fn.expand("%:p")        -- Full path (e.g. /home/yusuf/test.cpp)
+  local output_bin = vim.fn.expand("%:p:r")     -- Path without extension (e.g. /home/yusuf/test)
+  local file_type = vim.bo.filetype             -- Determine if it's 'c' or 'cpp'
+  
+  local compile_cmd = ""
+
+  -- Construct command based on file type
+  if file_type == "cpp" then
+    -- Optimized for CP: C++17, O3 speed, and JOE macro enabled
+    compile_cmd = string.format("g++ -O3 -std=c++17 -DJOE '%s' -o '%s' && '%s'", file_path, output_bin, output_bin)
+  elseif file_type == "c" then
+    compile_cmd = string.format("gcc -O3 '%s' -o '%s' && '%s'", file_path, output_bin, output_bin)
+  else
+    vim.notify("Auto-run not configured for: " .. file_type, vim.log.levels.WARN)
+    return
+  end
+
+  -- Add a pause and clear formatting for the terminal UI
+  local final_cmd = compile_cmd .. "; echo -e '\n------------------\nProcess finished.'; read -n 1 -s -r -p 'Press any key to close...'"
+
+  -- Execute using Snacks Floating Terminal for a clean UI
+  if Snacks then
+    Snacks.terminal.open(final_cmd, {
+      win = {
+        position = "float",
+        border = "rounded",
+        title = " 󰄛 Execution Result (Joe's Environment) ",
+        title_pos = "center",
+        width = 0.8,
+        height = 0.8,
+      },
+    })
+  else
+    -- Standard split terminal fallback
+    vim.cmd("split | terminal " .. final_cmd)
+  end
+end, { desc = "Compile & Execute (C++/C)" })
