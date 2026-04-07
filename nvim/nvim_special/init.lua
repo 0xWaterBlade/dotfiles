@@ -14,6 +14,7 @@ end
 ------------------------------------------------------------
 -- Early safety guards
 ------------------------------------------------------------
+vim.opt.rtp:append("/home/yusuf/.local/share/nvim/site")
 vim.g.mapleader = " "
 vim.g.maplocalleader = ","
 
