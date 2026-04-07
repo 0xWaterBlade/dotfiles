@@ -1,79 +1,61 @@
 {
     "$help": "https://aka.ms/terminal-documentation",
     "$schema": "https://aka.ms/terminal-profiles-schema",
-    "actions": 
-    [
-        {
-            "command": 
-            {
-                "action": "splitPane"
-            },
-            "id": "User.splitPane.Auto"
-        },
-        {
-            "command": 
-            {
-                "action": "globalSummon"
-            },
-            "id": "User.globalSummon.51A3D78C"
-        },
-        {
-            "command": 
-            {
-                "action": "globalSummon"
-            },
-            "id": "User.globalSummon"
-        },
-        {
-            "command": 
-            {
-                "action": "splitPane"
-            },
-            "id": "User.splitPane.91AB55B1"
-        }
-    ],
+    "actions": [],
     "alwaysShowTabs": true,
     "copyFormatting": "none",
     "copyOnSelect": true,
-    "defaultProfile": "{0caa0dad-35be-5f56-a8ff-afceeeaa6101}",
+    "defaultProfile": "{51855cb2-8cce-5362-8f54-464b92b32386}",
+    "focusFollowMouse": true,
     "initialCols": 120,
     "initialRows": 35,
     "keybindings": 
     [
         {
-            "id": "User.splitPane.91AB55B1",
-            "keys": "alt+shift+d"
-        },
-        {
-            "id": null,
+            "id": "Terminal.MoveFocusLeft",
             "keys": "alt+left"
         },
         {
-            "id": "Terminal.SplitPaneDown",
-            "keys": "alt+minus"
-        },
-        {
-            "id": null,
-            "keys": "alt+down"
-        },
-        {
             "id": "Terminal.SplitPaneRight",
-            "keys": "alt+\\"
+            "keys": "alt+v"
+        },
+        {
+            "id": "Terminal.MoveFocusUp",
+            "keys": "alt+up"
+        },
+        {
+            "id": "Terminal.MoveFocusRight",
+            "keys": "alt+right"
         },
         {
             "id": "Terminal.ClosePane",
             "keys": "ctrl+shift+w"
         },
         {
-            "id": null,
-            "keys": "alt+up"
+            "id": "Terminal.SplitPaneDown",
+            "keys": "alt+s"
         },
         {
-            "id": null,
-            "keys": "alt+right"
+            "id": "Terminal.ResizePaneUp",
+            "keys": "alt+shift+up"
+        },
+        {
+            "id": "Terminal.MoveFocusDown",
+            "keys": "alt+down"
+        },
+        {
+            "id": "Terminal.ResizePaneLeft",
+            "keys": "alt+shift+left"
+        },
+        {
+            "id": "Terminal.ResizePaneRight",
+            "keys": "alt+shift+right"
+        },
+        {
+            "id": "Terminal.ResizePaneDown",
+            "keys": "alt+shift+down"
         }
     ],
-    "launchMode": "default",
     "newTabMenu": 
     [
         {
@@ -86,31 +68,25 @@
         {
             "antialiasingMode": "cleartype",
             "bellStyle": "none",
-            "colorScheme": "One Half Dark",
+            "colorScheme": "Catppuccin Mocha",
             "cursorShape": "bar",
             "font": 
             {
-                "face": "Cascadia Code",
-                "features": 
-                {
-                    "ss01": 1,
-                    "ss19": 1
-                },
+                "face": "JetBrainsMono Nerd Font",
                 "size": 11,
                 "weight": "semi-bold"
             },
-            "foreground": "#4C6EF5",
-            "historySize": 20000,
-            "opacity": 100,
-            "padding": "8,8,8,8",
-            "selectionBackground": "#CBA35C",
-            "useAcrylic": false
+            "historySize": 50000,
+            "opacity": 85,
+            "padding": "10,10,10,10",
+            "useAcrylic": true
         },
         "list": 
         [
             {
                 "colorScheme": "Catppuccin Mocha",
                 "commandline": "cmd.exe /d /k \"cls & prompt $E[32m$P$G$E[0m\"",
+                "cursorShape": "bar",
                 "guid": "{0caa0dad-35be-5f56-a8ff-afceeeaa6101}",
                 "hidden": false,
                 "icon": "C:\\Users\\flix8\\OneDrive\\Documents\\Icons\\cmd.png",
@@ -120,7 +96,6 @@
             {
                 "colorScheme": "Red Alert",
                 "commandline": "cmd.exe /k \"cls & echo [!] ATTACK MODE INITIALIZED\"",
-                "cursorShape": "filledBox",
                 "guid": "{11111111-1111-1111-1111-111111111111}",
                 "icon": "C:\\Users\\flix8\\OneDrive\\Documents\\Icons\\attack.png",
                 "name": "\ud83d\udea9 Red Team Ops",
@@ -145,8 +120,21 @@
             },
             {
                 "guid": "{61c54bbd-c2c6-5271-96e7-009a87ff44bf}",
-                "hidden": false,
+                "hidden": true,
                 "name": "Windows PowerShell"
+            },
+            {
+                "guid": "{51855cb2-8cce-5362-8f54-464b92b32386}",
+                "hidden": false,
+                "name": "Ubuntu",
+                "source": "CanonicalGroupLimited.Ubuntu_79rhkp1fndgsc",
+                "startingDirectory": "//wsl$/Ubuntu/home/yusuf"
+            },
+            {
+                "guid": "{2c4de342-38b7-51cf-b940-2309a097f518}",
+                "hidden": true,
+                "name": "Ubuntu",
+                "source": "Windows.Terminal.Wsl"
             }
         ]
     },
@@ -271,6 +259,5 @@
     "tabWidthMode": "equal",
     "theme": "dark",
     "themes": [],
-    "windowingBehavior": "useNew",
-    "wordDelimiters": " /\\()\"':,.;<>~!@#$%^&*|+=[]{}~?\u2502"
+    "windowingBehavior": "useNew"
 }
