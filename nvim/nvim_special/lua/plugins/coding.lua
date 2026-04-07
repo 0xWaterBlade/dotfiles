@@ -1,7 +1,85 @@
 -- Neovim Debugger (DAP) – FINAL STABLE
 -- Zero mouse. Vim-style. CTF / CP / Pentest ready.
 
-return {
+return{
+  {
+    'xeluxee/competitest.nvim',
+  dependencies = 'MunifTanjim/nui.nvim',
+  keys = {
+    { '<leader>rc', '<cmd>CompetiTest receive contest<CR>', desc = 'Receive Contest' },
+    { '<leader>rp', '<cmd>CompetiTest receive problem<CR>', desc = 'Receive Problem' },
+    { '<leader>ra', '<cmd>CompetiTest add_testcase<CR>', desc = 'Add Testcase' },
+    { '<leader>re', '<cmd>CompetiTest edit_testcase<CR>', desc = 'Edit Testcase' },
+    { '<leader>rr', '<cmd>CompetiTest run<CR>', desc = 'Run Code' },
+    { '<leader>rd', '<cmd>CompetiTest delete_testcase<CR>', desc = 'Delete Testcase' },
+    { '<leader>rt', '<cmd>CompetiTest show_ui<CR>', desc = 'Show Testcases UI' }, -- Shortcut to toggle testcases UI
+  },
+  config = function()
+    require('competitest').setup({
+      local_config_file_name = ".competitest.lua",
+      
+      -- 1. Files and templates configuration
+      received_files_extension = "cpp",
+      template_file = {
+        cpp = vim.fn.expand("~/.config/nvim/template/CPP.cpp"),
+      },
+      evaluate_template_modifiers = true,
+      
+      -- 2. Directories organization for contests and problems
+      received_problems_path = "$(HOME)/Competitive Programming/$(JUDGE)/$(CONTEST)/$(PROBLEM).$(FEXT)",
+      received_contests_directory = "$(HOME)/Competitive Programming/$(JUDGE)/$(CONTEST)",
+      received_contests_problems_path = "$(PROBLEM).$(FEXT)",
+
+      -- 3. Clean workspace: Use a single hidden file for all testcases instead of cluttering the folder
+      testcases_use_single_file = true, 
+
+      -- 4. UI Configuration
+      testcases_ui = {
+        view = "split", -- Opens testcases in a split window. Can be changed to "popup"
+        viewer = {
+          width = 0.8,
+          height = 0.8,
+          show_nu = true,
+          show_rnu = false,
+        }
+      },
+
+      -- 5. Enhanced template preprocessing (Fixed Regex and added nil protection)
+      template_preprocess = function(content, info)
+        local res = content
+        -- Correctly escaped Regex to work flawlessly with Lua and prevent crashes
+        res = res:gsub("%$%(CONTEST%)", info.contest or "Unknown Contest")
+        res = res:gsub("%$%(JUDGE%)", info.judge or "Unknown Judge")
+        res = res:gsub("%$%(URL%)", info.url or "Unknown URL")
+        res = res:gsub("%$%(DATE%)", os.date("%Y-%m-%d %H:%M:%S"))
+        res = res:gsub("%$%(TIMELIM%)", (info.time_limit and (info.time_limit .. " ms")) or "N/A")
+        res = res:gsub("%$%(MEMLIM%)", (info.memory_limit and (info.memory_limit .. " MB")) or "N/A")
+        return res
+      end,
+
+      -- 6. Ultimate compile commands for C++ (Added strict flags to catch bugs early)
+      compile_command = {
+        cpp = {
+          exec = 'g++',
+          args = { 
+            '-std=c++20', 
+            '-DJOE',      -- Activates your specific debugging macros
+            '-O3',        -- Maximum execution speed
+            '-Wall',      -- Show basic warnings
+            '-Wextra',    -- Show extra warnings
+            '-Wshadow',   -- Highly recommended for CP: warns if a local variable shadows another
+            '$(FNAME)', 
+            '-o', 
+            '$(FNOEXT)' 
+          },
+        },
+      },
+      run_command = {
+        cpp = { exec = "./$(FNOEXT)" },
+      },
+    })
+  end,
+},
   {
     "mfussenegger/nvim-dap",
     dependencies = {
@@ -77,28 +155,30 @@ return {
       ------------------------------------------------------------------
       -- C / C++ / Rust (gdb via lldb-vscode)
       ------------------------------------------------------------------
-      dap.adapters.lldb = {
-        type = "executable",
-        command = "lldb-vscode",
-        name = "lldb",
+      dap.adapters.codelldb = {
+        type = 'server',
+        port = "${port}",
+        executable = {
+          command = vim.fn.stdpath("data") .. "/mason/bin/codelldb",
+          args = {"--port", "${port}"},
+        }
       }
 
-      dap.configurations.c = {
+      dap.configurations.cpp = {
         {
           name = "Launch (C/C++)",
-          type = "lldb",
+          type = "codelldb",
           request = "launch",
           program = function()
-            return vim.fn.input("Executable: ", vim.fn.getcwd() .. "/", "file")
+            return vim.fn.expand('%:p:r')
           end,
           cwd = "${workspaceFolder}",
           stopOnEntry = false,
           args = {},
         },
       }
-
-      dap.configurations.cpp = dap.configurations.c
-      dap.configurations.rust = dap.configurations.c
+      dap.configurations.c = dap.configurations.cpp
+      dap.configurations.rust = dap.configurations.cpp
 
       ------------------------------------------------------------------
       -- Python (debugpy)
