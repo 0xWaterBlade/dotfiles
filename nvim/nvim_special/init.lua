@@ -14,7 +14,7 @@ end
 ------------------------------------------------------------
 -- Early safety guards
 ------------------------------------------------------------
-vim.opt.rtp:append("/home/yusuf/.local/share/nvim/site")
+vim.opt.rtp:append(vim.fn.stdpath("data") .. "/site")
 vim.g.mapleader = " "
 vim.g.maplocalleader = ","
 
@@ -74,3 +74,17 @@ vim.cmd.filetype("plugin indent on")
 
 -- Ensure syntax highlighting fallback
 vim.cmd.syntax("enable")
+
+------------------------------------------------------------
+vim.g.clipboard = {
+  name = 'WslClipboard',
+  copy = {
+    ["+"] = 'clip.exe',
+    ["*"] = 'clip.exe',
+  },
+  paste = {
+    ["+"] = 'powershell.exe -c [Console]::Out.Write($(Get-Clipboard -Raw).tostring().replace("`r", ""))',
+    ["*"] = 'powershell.exe -c [Console]::Out.Write($(Get-Clipboard -Raw).tostring().replace("`r", ""))',
+  },
+  cache_enabled = 0,
+}
