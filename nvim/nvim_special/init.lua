@@ -15,6 +15,7 @@ end
 -- Early safety guards
 ------------------------------------------------------------
 vim.opt.rtp:append(vim.fn.stdpath("data") .. "/site")
+vim.g.python3_host_prog = vim.fn.expand("~/.local/share/nvim-python/bin/python")
 vim.g.mapleader = " "
 vim.g.maplocalleader = ","
 
