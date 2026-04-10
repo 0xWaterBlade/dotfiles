@@ -144,13 +144,13 @@ return {
   ------------------------------------------------------------
   -- 6. Lualine: Statusline + Macro Recording
   ------------------------------------------------------------
-  {
+	{
 		"nvim-lualine/lualine.nvim",
 		event = "VeryLazy",
 		opts = function(_, opts)
 			local LazyVim = require("lazyvim.util")
 
-			-- Helper: Show recording status (Critical for CP speed)
+			-- 1. Helper: Show recording status (Critical for CP speed)
 			local function show_macro_recording()
 				local recording_register = vim.fn.reg_recording()
 				if recording_register == "" then
@@ -160,6 +160,7 @@ return {
 				end
 			end
 
+			-- 2. Custom Path Display
 			opts.sections.lualine_c[4] = {
 				LazyVim.lualine.pretty_path({
 					length = 0,
@@ -170,19 +171,69 @@ return {
 					readonly_icon = " 󰌾 ",
 				}),
 			}
-      -- Big Arrows
+			
+			-- 3. Theme & Big Arrows
 			opts.options = vim.tbl_deep_extend("force", opts.options or {}, {
 				theme = "solarized-osaka",
 				section_separators = { left = "", right = "" },
 				component_separators = { left = "", right = "" },
 				globalstatus = true,
 			})
+
+			-- ==========================================
+			-- Floating Statusline Trick (Complete Mode & Clock)
+			-- ==========================================
+			opts.sections.lualine_a = {}
+			opts.sections.lualine_z = {}
       
-      -- Add Macro status to section X
+			table.insert(opts.sections.lualine_b, 1, { 
+				"mode",
+				separator = { left = "", right = "" },
+				color = function()
+					local mode_colors = {
+						n = "#7dcfff", -- Normal
+						i = "#9ece6a", -- Insert
+						v = "#bb9af7", -- Visual
+						V = "#bb9af7", -- Visual Line
+						[" "] = "#bb9af7", -- Visual Block
+						c = "#ff9e64", -- Command
+						R = "#f7768e", -- Replace
+					}
+					return { bg = mode_colors[vim.fn.mode()] or "#7dcfff", fg = "#15161e", gui = "bold" }
+				end,
+			})
+			
+			opts.sections.lualine_y = {
+				{ "progress" },
+				{ "location" },
+				{ 
+					function() return " " .. os.date("%I:%M %p") end,
+					separator = { left = "", right = "" },
+					color = { bg = "#7dcfff", fg = "#15161e", gui = "bold" }
+				}
+			}
+			-- ==========================================
+
+			-- 5. Add Macro status to section X
 			table.insert(opts.sections.lualine_x, 1, {
 				show_macro_recording,
 				color = { fg = "#ff9e64", gui = "bold" },
 			})
+			
+			-- 6. Diagnostics Line (Colors)
+			for _, section in ipairs({ opts.sections.lualine_c, opts.sections.lualine_x }) do
+				for _, component in ipairs(section or {}) do
+					if type(component) == "table" and component[1] == "diagnostics" then
+						component.colored = true
+						component.diagnostics_color = {
+							error = { fg = "#db4b4b" },
+							warn  = { fg = "#e0af68" },
+							info  = { fg = "#0db9d7" },
+							hint  = { fg = "#1abc9c" },
+						}
+					end
+				end
+			end
 		end,
 	},
   ------------------------------------------------------------
