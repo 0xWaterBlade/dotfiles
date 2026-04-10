@@ -3,13 +3,14 @@
 -- Entry point for Neovim configuration
 -- CTF / CP / Red Team / Pentesting / Networking ready
 ------------------------------------------------------------
-
+vim.opt.runtimepath:prepend("/home/yusuf/.local/share/nvim/site")
 ------------------------------------------------------------
 -- Fast startup (Lua module loader)
 ------------------------------------------------------------
 if vim.loader then
   vim.loader.enable()
 end
+
 
 ------------------------------------------------------------
 -- Early safety guards
