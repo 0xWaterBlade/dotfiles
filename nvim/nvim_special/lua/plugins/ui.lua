@@ -145,40 +145,46 @@ return {
   -- 6. Lualine: Statusline + Macro Recording
   ------------------------------------------------------------
   {
-    "nvim-lualine/lualine.nvim",
-    event = "VeryLazy",
-    opts = function(_, opts)
-      local LazyVim = require("lazyvim.util")
-      
-      -- Helper: Show recording status (Critical for CP speed)
-      local function show_macro_recording()
-        local recording_register = vim.fn.reg_recording()
-        if recording_register == "" then
-            return ""
-        else
-            return "  @" .. recording_register
-        end
-      end
+		"nvim-lualine/lualine.nvim",
+		event = "VeryLazy",
+		opts = function(_, opts)
+			local LazyVim = require("lazyvim.util")
 
-      opts.sections.lualine_c[4] = {
-        LazyVim.lualine.pretty_path({
-          length = 0,
-          relative = "cwd",
-          modified_hl = "MatchParen",
-          directory_hl = "",
-          filename_hl = "Bold",
-          readonly_icon = " 󰌾 ",
-        }),
-      }
+			-- Helper: Show recording status (Critical for CP speed)
+			local function show_macro_recording()
+				local recording_register = vim.fn.reg_recording()
+				if recording_register == "" then
+					return ""
+				else
+					return "  @" .. recording_register
+				end
+			end
+
+			opts.sections.lualine_c[4] = {
+				LazyVim.lualine.pretty_path({
+					length = 0,
+					relative = "cwd",
+					modified_hl = "MatchParen",
+					directory_hl = "",
+					filename_hl = "Bold",
+					readonly_icon = " 󰌾 ",
+				}),
+			}
+      -- Big Arrows
+			opts.options = vim.tbl_deep_extend("force", opts.options or {}, {
+				theme = "solarized-osaka",
+				section_separators = { left = "", right = "" },
+				component_separators = { left = "", right = "" },
+				globalstatus = true,
+			})
       
       -- Add Macro status to section X
-      table.insert(opts.sections.lualine_x, 1, {
-        show_macro_recording,
-        color = { fg = "#ff9e64", gui = "bold" },
-      })
-    end,
-  },
-
+			table.insert(opts.sections.lualine_x, 1, {
+				show_macro_recording,
+				color = { fg = "#ff9e64", gui = "bold" },
+			})
+		end,
+	},
   ------------------------------------------------------------
   -- 7. Zen Mode & Twilight: Focus Mode
   ------------------------------------------------------------
