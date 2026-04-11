@@ -33,6 +33,9 @@ vim.opt.scrolloff = 8
 vim.opt.sidescrolloff = 8
 vim.opt.wrap = false
 
+-- Markdown Conceal (Hide markdown symbols like *** and ###)
+vim.opt.conceallevel = 2
+
 ------------------------------------------------------------
 -- Editing behavior
 ------------------------------------------------------------
