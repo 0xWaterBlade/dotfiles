@@ -219,4 +219,38 @@ return{
       })
     end,
   },
+  {
+    "MeanderingProgrammer/render-markdown.nvim",
+    dependencies = { 
+      'nvim-treesitter/nvim-treesitter', 
+      'nvim-tree/nvim-web-devicons' 
+    },
+    ft = { "markdown", "markdown.mdx" },
+    opts = {
+      heading = {
+        sign = false,
+        icons = { '󰲡 ', '󰲣 ', '󰲥 ', '󰲧 ', '󰲩 ', '󰲫 ' },
+        backgrounds = {
+          'RenderMarkdownH1Bg',
+          'RenderMarkdownH2Bg',
+          'RenderMarkdownH3Bg',
+          'RenderMarkdownH4Bg',
+          'RenderMarkdownH5Bg',
+          'RenderMarkdownH6Bg',
+        },
+      },
+      code = {
+        sign = false,
+        width = 'block',
+        right_pad = 1,
+      },
+      bullet = {
+        icons = { '•', '◦', '◆', '◇' },
+      },
+      checkbox = {
+        unchecked = { icon = '󰄱 ' },
+        checked = { icon = '󰱒 ' },
+      },
+    },
+  },
 }
