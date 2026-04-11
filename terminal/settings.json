@@ -70,6 +70,7 @@
             "bellStyle": "none",
             "colorScheme": "Catppuccin Mocha",
             "cursorShape": "bar",
+            "useAtlasEngine": true,
             "font": 
             {
                 "face": "JetBrainsMono Nerd Font",
@@ -256,6 +257,7 @@
             "yellow": "#B58900"
         }
     ],
+    "showTabsInTitlebar": true,
     "tabWidthMode": "equal",
     "theme": "dark",
     "themes": [],
