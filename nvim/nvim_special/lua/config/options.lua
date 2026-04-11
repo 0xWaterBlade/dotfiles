@@ -7,6 +7,8 @@
 ------------------------------------------------------------
 vim.g.mapleader = " "
 vim.g.maplocalleader = ","
+-- Force dark background to prevent OSC 11 terminal leaks
+vim.o.background = "dark"
 
 ------------------------------------------------------------
 -- Encoding
@@ -150,3 +152,6 @@ vim.filetype.add({
 vim.g.lazyvim_picker = "telescope"
 vim.g.lazyvim_cmp = "blink.cmp"
 vim.g.lazyvim_prettier_needs_config = true
+
+vim.opt.termguicolors = true
+vim.env.NVIM_TUI_ENABLE_TRUE_COLOR = 1
