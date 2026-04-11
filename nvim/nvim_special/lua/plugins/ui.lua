@@ -438,4 +438,19 @@ return {
 			})
 		end,
 	},
+	------------------------------------------------------------
+	-- 13. Fix Missing Icons (Tmux)
+	------------------------------------------------------------
+	{
+		"nvim-mini/mini.icons",
+		opts = {
+			file = {
+				[".tmux.conf"] = { glyph = "", hl = "MiniIconsGreen" },
+				["tmux.conf"]  = { glyph = "", hl = "MiniIconsGreen" },
+			},
+			filetype = {
+				tmux = { glyph = "", hl = "MiniIconsGreen" },
+			},
+		},
+	},
 }
