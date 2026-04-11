@@ -1,9 +1,5 @@
 #!/usr/bin/env bash
 
-# ==============================================================================
-# ERADICATOR DASHBOARD
-# ==============================================================================
-
 set -euo pipefail
 
 # --- Colors ---
@@ -20,21 +16,23 @@ else
     Y='\e[1;33m'; C='\e[1;36m'; M='\e[1;35m'; N='\e[0m'
 fi
 
-# --- Icons ---
+# --- Icons (fallback safe) ---
 I_MAIN="󰚀"
-I_SKULL="☠"
-I_TARGET="◎"
-I_STATUS="⚡"
+I_SKULL=">"
+I_TARGET=">"
+I_STATUS=">"
+
+# --- Terminal Size ---
+cols=$(tput cols 2>/dev/null || echo 80)
 
 # --- Helpers ---
-cols=$(tput cols)
-
 line() {
     printf "%*s\n" "$cols" "" | tr ' ' '─'
 }
 
 center() {
-    printf "%*s\n" $(((${#1}+cols)/2)) "$1"
+    local text="$1"
+    printf "%*s\n" $(((${#text} + cols) / 2)) "$text"
 }
 
 # --- Render ---
@@ -44,31 +42,36 @@ line
 printf "${B}│${N}  ${M}%s${N} ${Y}ERADICATOR MODE${N}" "$I_MAIN"
 
 right="ENGINEER JOE"
-printf "%*s" $((cols-30)) "$right"
+padding=$((cols - 30))
+[ $padding -lt 0 ] && padding=0
+
+printf "%*s" "$padding" "$right"
 printf " ${B}│${N}\n"
 line
 
 echo ""
-printf "  ${G}%s MISSION${N}   Dominate ICPC | Master C++17\n" "$I_SKULL"
+
+printf "  ${G}%s MISSION${N}   ICPC | C++17\n" "$I_SKULL"
 printf "  ${R}%s TARGET${N}    Red Team | Bug Bounty\n" "$I_TARGET"
+
 echo ""
 
 printf "  ${C}%s STATUS${N}\n\n" "$I_STATUS"
-center "${R}◢◤ ERADICATE DISTRACTIONS ◥◣${N}"
-echo ""
+center "${R}ERADICATE DISTRACTIONS${N}"
 
+echo ""
 line
 echo ""
 
-# --- Dramatic effect ---
-printf "    ${M}>${N} ${Y}System locked. Focus engaged...${N}\n"
-sleep 0.4
+# --- Smooth Output ---
+sleep 0.2
+printf "    ${M}>${N} ${Y}Focus engaged${N}\n"
+sleep 0.2
 printf "    ${M}>${N} ${Y}Noise eliminated${N}\n"
-sleep 0.4
-printf "    ${M}>${N} ${Y}Target acquired${N}\n"
-sleep 0.4
+sleep 0.2
+printf "    ${M}>${N} ${Y}Execution ready${N}\n"
 
 echo ""
-printf "    ${M}%s${N} ${Y}Press [ENTER] to execute...${N}"
+printf "    ${M}>${N} ${Y}Press ENTER to continue${N}"
 
 read -r
