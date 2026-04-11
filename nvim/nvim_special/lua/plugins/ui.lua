@@ -157,10 +157,10 @@ return {
 		end,
 	},
 
-------------------------------------------------------------
+	------------------------------------------------------------
 	-- 6. Lualine: The Neon Blue "Glow" Statusline (Fixed Percentage)
 	------------------------------------------------------------
-	{
+		{
 		"nvim-lualine/lualine.nvim",
 		event = "VeryLazy",
 		opts = function(_, opts)
@@ -168,12 +168,12 @@ return {
 
 			-- BLUE GLOW EFFECT: Updated to include Y section (Percentage)
 			local function apply_neon_glow()
-				local deep_blue = "#1a1b26" 
-				local neon_blue = "#7dcfff" 
-				
+				local deep_blue = "#1a1b26"
+				local neon_blue = "#7dcfff"
+
 				vim.api.nvim_set_hl(0, "StatusLine", { bg = deep_blue, fg = neon_blue })
 				vim.api.nvim_set_hl(0, "StatusLineNC", { bg = deep_blue, fg = "#3b4261" })
-				
+
 				local sections = { "c", "x", "y" }
 				local modes = { "normal", "insert", "visual", "command", "replace", "inactive" }
 				for _, sec in ipairs(sections) do
@@ -198,8 +198,11 @@ return {
 				separator = { left = "", right = "" },
 				color = function()
 					local mode_colors = {
-						n = "#7dcfff", i = "#9ece6a", v = "#bb9af7",
-						c = "#ff9e64", R = "#f7768e",
+						n = "#7dcfff",
+						i = "#9ece6a",
+						v = "#bb9af7",
+						c = "#ff9e64",
+						R = "#f7768e",
 					}
 					return { bg = mode_colors[vim.fn.mode()] or "#7dcfff", fg = "#15161e", gui = "bold" }
 				end,
@@ -207,11 +210,25 @@ return {
 
 			-- CENTER: Path
 			opts.sections.lualine_c = {
-				{ LazyVim.lualine.pretty_path(), color = { fg = "#7dcfff", gui = "bold" } },
+					{"filename",
+					file_status = true,
+					path = 0,
+					symbols = {
+						modified = " [+]",
+						readonly = " ",
+						unnamed = "[No Name]",
+					},
+					color = { fg = "#7dcfff", gui = "bold" },
+				},
 			}
 
-				-- RIGHT-CENTER: Macro, Diagnostics & Filetype
+			-- RIGHT-CENTER: Macro, Diagnostics & Filetype
 			opts.sections.lualine_x = {
+        {
+					function() return require("noice").api.status.message.get() end,
+					cond = function() return package.loaded["noice"] and require("noice").api.status.message.has() end,
+					color = { fg = "#abb2bf", gui = "italic" },
+				},
 				{ show_macro_recording, color = { fg = "#ff9e64", gui = "bold" } },
 				{ "diagnostics" },
 				{
@@ -228,7 +245,9 @@ return {
 				{ "progress", color = { fg = "#7dcfff", gui = "bold" }, padding = { left = 1, right = 1 } },
 				{ "location", color = { fg = "#7dcfff" }, padding = { left = 0, right = 1 } },
 				{
-					function() return " " .. os.date("%I:%M %p") end,
+					function()
+						return " " .. os.date("%I:%M %p")
+					end,
 					separator = { left = "", right = "" },
 					color = { bg = "#7dcfff", fg = "#15161e", gui = "bold" },
 				},
@@ -237,7 +256,7 @@ return {
 			opts.options = vim.tbl_deep_extend("force", opts.options or {}, {
 				theme = "solarized-osaka",
 				globalstatus = true,
-				component_separators = "", 
+				component_separators = "",
 				section_separators = { left = "", right = "" },
 			})
 		end,
