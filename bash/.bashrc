@@ -68,13 +68,6 @@ export PATH="$PATH:/opt/nvim-linux64/bin"
 # Starship Prompt
 eval "$(starship init bash)"
 
-# ==========================================
-# 5. MOTIVATION & AUTO-TMUX (THE LAST STEP)
-# ==========================================
-if [ -f ~/.config/tmux/scripts/eradicator.sh ]; then
-    bash ~/.config/tmux/scripts/eradicator.sh
-fi
-
 if command -v tmux &> /dev/null && [ -z "$TMUX" ]; then
     tmux attach -t default || tmux new -s default
 fi
