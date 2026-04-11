@@ -210,10 +210,17 @@ return {
 				{ LazyVim.lualine.pretty_path(), color = { fg = "#7dcfff", gui = "bold" } },
 			}
 
-			-- RIGHT-CENTER: Macro & Diagnostics
+				-- RIGHT-CENTER: Macro, Diagnostics & Filetype
 			opts.sections.lualine_x = {
 				{ show_macro_recording, color = { fg = "#ff9e64", gui = "bold" } },
 				{ "diagnostics" },
+				{
+					"filetype",
+					colored = true,
+					icon_only = false,
+					separator = { left = "", right = "" },
+					color = { bg = "#292e42", fg = "#c0caf5", gui = "bold" },
+				},
 			}
 
 			-- RIGHT: Percentage + Clock Capsule
