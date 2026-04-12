@@ -23,7 +23,7 @@ inline void fastio(){
 #define int long long
 #define all(a) (a).begin(), (a).end()
 #define vi vector<int>
-#define endl "\n"
+#define endl '\n'
 #define popCnt(x) (__builtin_popcountll(x))
 
 const int OO = 4e18;
