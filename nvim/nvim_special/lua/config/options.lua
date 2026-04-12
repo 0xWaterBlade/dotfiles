@@ -80,6 +80,7 @@ vim.opt.shell = "/usr/bin/env bash"
 vim.opt.splitbelow = true
 vim.opt.splitright = true
 vim.opt.splitkeep = "cursor"
+vim.opt.textwidth = 140
 
 ------------------------------------------------------------
 -- Mouse
