@@ -68,10 +68,13 @@ export PATH="$PATH:/opt/nvim-linux64/bin"
 # Starship Prompt
 eval "$(starship init bash)"
 
-# Force a clean new tmux session every time
+# Clean start for tmux without crashing the server
 if command -v tmux &> /dev/null && [ -z "$TMUX" ]; then
-    # Kill any existing sessions to start fresh
-    tmux kill-server &> /dev/null
-    # Create and join a new session named 'default'
-    tmux new -s default
+    # Create a fresh session named 'default' if it doesn't exist
+    # If it exists, we kill it specifically and start a new one
+    tmux has-session -t default 2>/dev/null
+    if [ $? -eq 0 ]; then
+        tmux kill-session -t default
+    fi
+    tmux new-session -s default
 fi
