@@ -81,6 +81,7 @@ vim.opt.splitbelow = true
 vim.opt.splitright = true
 vim.opt.splitkeep = "cursor"
 vim.opt.textwidth = 140
+vim.g.lazyvim_prettier_needs_config = false
 
 ------------------------------------------------------------
 -- Mouse
