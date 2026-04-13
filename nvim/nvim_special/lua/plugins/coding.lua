@@ -1,23 +1,3 @@
--- code.lua
--- Optimized for Yusuf (Eng. Joe) | CP, DAP, & Markdown Mastery
--- No mouse. Pure performance.
-
-return {
-  ------------------------------------------------------------
-  -- 1. CompetiTest: Competitive Programming Beast
-  ------------------------------------------------------------
-  {
-    "xeluxee/competitest.nvim",
-    dependencies = "MunifTanjim/nui.nvim",
-    keys = {
-      { "<leader>rc", "<cmd>CompetiTest receive contest<CR>", desc = "Receive Contest" },
-      { "<leader>rp", "<cmd>CompetiTest receive problem<CR>", desc = "Receive Problem" },
-      { "<leader>rr", "<cmd>CompetiTest run<CR>", desc = "Run Code" },
-      { "<leader>ra", "<cmd>CompetiTest add_testcase<CR>", desc = "Add Testcase" },
-      { "<leader>re", "<cmd>CompetiTest edit_testcase<CR>", desc = "Edit Testcase" },
-      { "<leader>rt", "<cmd>CompetiTest show_ui<CR>", desc = "Show Testcases UI" },
-    },
-    config = function()
       require("competitest").setup({
         local_config_file_name = ".competitest.lua",
         received_files_extension = "cpp",
@@ -28,6 +8,20 @@ return {
         received_problems_path = "$(HOME)/Competitive Programming/$(JUDGE)/$(CONTEST)/$(PROBLEM).$(FEXT)",
         received_contests_directory = "$(HOME)/Competitive Programming/$(JUDGE)/$(CONTEST)",
         testcases_use_single_file = true,
+
+        ------------------------------------------------------------
+        -- 5. Template Preprocessing (Time Format 12h Fix)
+        ------------------------------------------------------------
+        template_preprocess = function(content, info)
+          local res = content
+          res = res:gsub("%$%(CONTEST%)", info.contest or "Unknown Contest")
+          res = res:gsub("%$%(JUDGE%)", info.judge or "Unknown Judge")
+          res = res:gsub("%$%(URL%)", info.url or "Unknown URL")
+          res = res:gsub("%$%(DATE%)", os.date("%Y-%m-%d %I:%M:%S %p"))
+          res = res:gsub("%$%(TIMELIM%)", (info.time_limit and (info.time_limit .. " ms")) or "N/A")
+          res = res:gsub("%$%(MEMLIM%)", (info.memory_limit and (info.memory_limit .. " MB")) or "N/A")
+          return res
+        end,
         
         -- Better UI for testcases
         testcases_ui = {
