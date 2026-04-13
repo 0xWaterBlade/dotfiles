@@ -110,6 +110,9 @@
   ------------------------------------------------------------
   -- 3. Render-Markdown: Obsidian Experience in Neovim
   ------------------------------------------------------------
+------------------------------------------------------------
+  -- 3. Render-Markdown: Obsidian Experience in Neovim
+  ------------------------------------------------------------
   {
     "MeanderingProgrammer/render-markdown.nvim",
     dependencies = { "nvim-treesitter/nvim-treesitter", "nvim-tree/nvim-web-devicons" },
@@ -123,17 +126,15 @@
         sign = false,
         width = "block",
         right_pad = 2,
-        highlight = "RenderMarkdownCode",
       },
-      -- Supporting Obsidian-style callouts
       callout = {
-        info = { icon = "󰋽 ", color = "#7dcfff" },
-        todo = { icon = "󰄱 ", color = "#bb9af7" },
-        warn = { icon = " ", color = "#ff9e64" },
+        note = { raw = '[!NOTE]', rendered = '󰋽 Note', highlight = 'RenderMarkdownInfo' },
+        todo = { raw = '[!TODO]', rendered = '󰄱 Todo', highlight = 'RenderMarkdownWarn' },
+        warning = { raw = '[!WARNING]', rendered = ' Warning', highlight = 'RenderMarkdownWarn' },
       },
       checkbox = {
-        unchecked = { icon = "󰄱 " },
-        checked = { icon = "󰱒 " },
+        unchecked = { raw = '[ ]', rendered = '󰄱 ', highlight = 'RenderMarkdownUnchecked' },
+        checked = { raw = '[x]', rendered = '󰱒 ', highlight = 'RenderMarkdownChecked' },
       },
     },
   },
