@@ -1,246 +1,119 @@
 -- editor.lua
 -- Editor/UI plugins
--- Optimized for CTF, CP, Red Teaming, Pentesting, Networking
+-- Optimized for Yusuf (Eng. Joe) | CTF, CP, Red Teaming
 -- Stable. Defensive. No conflicts.
 
 return {
 
-------------------------------------------------------------
--- Flash navigation (disabled safely)
-------------------------------------------------------------
-{
-  "folke/flash.nvim",
-  enabled = false,
-},
-
-------------------------------------------------------------
--- Highlight colors (CSS, config, payloads)
-------------------------------------------------------------
-{
-  "brenoprata10/nvim-highlight-colors",
-  event = "BufReadPre",
-  opts = {
-    render = "background",
-    enable_hex = true,
-    enable_short_hex = true,
-    enable_rgb = true,
-    enable_hsl = true,
-    enable_hsl_without_function = true,
-    enable_ansi = true,
-    enable_var_usage = true,
-    enable_tailwind = true,
-  },
-},
-
-------------------------------------------------------------
--- Git utilities
-------------------------------------------------------------
-{
-  "dinhhuy258/git.nvim",
-  event = "BufReadPre",
-  opts = {
-    keymaps = {
-      blame = "<leader>gb",
-      browse = "<leader>go",
-    },
-  },
-},
-
-------------------------------------------------------------
--- Telescope (core navigation & analysis)
-------------------------------------------------------------
-{
-  "nvim-telescope/telescope.nvim",
-  dependencies = {
-    {
-      "nvim-telescope/telescope-fzf-native.nvim",
-      build = "make",
-    },
-    "nvim-telescope/telescope-file-browser.nvim",
-  },
-  keys = {
-
-    {
-      "<leader>ff",
-      function()
-        pcall(function()
-          require("telescope.builtin").find_files({ hidden = true })
-        end)
-      end,
-      desc = "Find files",
-    },
-
-    {
-      "<leader>fg",
-      function()
-        pcall(function()
-          require("telescope.builtin").live_grep({
-            additional_args = { "--hidden" },
-          })
-        end)
-      end,
-      desc = "Live grep",
-    },
-
-    {
-      "<leader>fb",
-      function()
-        pcall(function()
-          require("telescope.builtin").buffers()
-        end)
-      end,
-      desc = "Buffers",
-    },
-
-    {
-      "<leader>fh",
-      function()
-        pcall(function()
-          require("telescope.builtin").help_tags()
-        end)
-      end,
-      desc = "Help",
-    },
-
-    {
-      "<leader>fd",
-      function()
-        pcall(function()
-          require("telescope.builtin").diagnostics()
-        end)
-      end,
-      desc = "Diagnostics",
-    },
-
-    {
-      "<leader>fs",
-      function()
-        pcall(function()
-          require("telescope.builtin").treesitter()
-        end)
-      end,
-      desc = "Symbols",
-    },
-
-    {
-      "<leader>fe",
-      function()
-        pcall(function()
-          require("telescope.builtin").lsp_incoming_calls()
-        end)
-      end,
-      desc = "Incoming calls",
-    },
-
-    {
-      "<leader>fB",
-      function()
-        pcall(function()
-          local telescope = require("telescope")
-          telescope.extensions.file_browser.file_browser({
-            path = "%:p:h",
-            cwd = vim.fn.expand("%:p:h"),
-            hidden = true,
-            grouped = true,
-            respect_gitignore = false,
-            previewer = false,
-            initial_mode = "normal",
-          })
-        end)
-      end,
-      desc = "File browser",
-    },
+  ------------------------------------------------------------
+  -- 1. Flash navigation (disabled safely)
+  ------------------------------------------------------------
+  {
+    "folke/flash.nvim",
+    enabled = false,
   },
 
-  config = function(_, opts)
-    local telescope = require("telescope")
-    local actions = require("telescope.actions")
-    local fb_actions = require("telescope").extensions.file_browser.actions
-
-    opts.defaults = vim.tbl_deep_extend("force", opts.defaults or {}, {
-      prompt_prefix = "   ",
-      selection_caret = "❯ ",
-      sorting_strategy = "ascending",
-      layout_strategy = "horizontal",
-      layout_config = {
-        prompt_position = "top",
-      },
-      wrap_results = true,
-      winblend = 0,
-      mappings = {
-        i = {
-          ["<C-u>"] = false,
-          ["<C-d>"] = false,
+  ------------------------------------------------------------
+  -- 2. Oil.nvim (Edit directories like buffers - Legend Level)
+  ------------------------------------------------------------
+  {
+    "stevearc/oil.nvim",
+    dependencies = { "nvim-tree/nvim-web-devicons" },
+    config = function()
+      require("oil").setup({
+        columns = { "icon" },
+        keymaps = {
+          ["<CR>"] = "actions.select",
+          ["<C-p>"] = "actions.preview",
+          ["-"] = "actions.parent",
         },
-      },
-    })
-
-    opts.extensions = {
-      file_browser = {
-        hijack_netrw = false,
-        theme = "dropdown",
-        mappings = {
-          n = {
-            ["N"] = fb_actions.create,
-            ["h"] = fb_actions.goto_parent_dir,
-            ["<PageUp>"] = actions.preview_scrolling_up,
-            ["<PageDown>"] = actions.preview_scrolling_down,
-          },
-        },
-      },
-    }
-
-    telescope.setup(opts)
-    pcall(telescope.load_extension, "fzf")
-    pcall(telescope.load_extension, "file_browser")
-  end,
-},
-
-------------------------------------------------------------
--- Buffer cleanup
-------------------------------------------------------------
-{
-  "kazhala/close-buffers.nvim",
-  event = "VeryLazy",
-  keys = {
-    {
-      "<leader>bh",
-      function()
-        pcall(function()
-          require("close_buffers").delete({ type = "hidden" })
-        end)
-      end,
-      desc = "Close hidden buffers",
-    },
-    {
-      "<leader>bn",
-      function()
-        pcall(function()
-          require("close_buffers").delete({ type = "nameless" })
-        end)
-      end,
-      desc = "Close nameless buffers",
+        view_options = { show_hidden = true },
+      })
+    end,
+    keys = {
+      { "-", "<CMD>Oil<CR>", desc = "Open parent directory in Oil" },
     },
   },
-},
 
-------------------------------------------------------------
--- Completion UI tweaks
-------------------------------------------------------------
-{
-  "saghen/blink.cmp",
-  opts = {
-    completion = {
-      menu = {
-        winblend = vim.o.pumblend,
-      },
+  ------------------------------------------------------------
+  -- 3. Smart-Splits (Seamless Tmux + Nvim navigation)
+  ------------------------------------------------------------
+  {
+    "mrjones2014/smart-splits.nvim",
+    lazy = false,
+    keys = {
+      { "<C-h>", function() require("smart-splits").move_cursor_left() end, desc = "Move to left split" },
+      { "<C-j>", function() require("smart-splits").move_cursor_down() end, desc = "Move to bottom split" },
+      { "<C-k>", function() require("smart-splits").move_cursor_up() end, desc = "Move to top split" },
+      { "<C-l>", function() require("smart-splits").move_cursor_right() end, desc = "Move to right split" },
     },
-    signature = {
-      window = {
-        winblend = vim.o.pumblend,
+  },
+
+  ------------------------------------------------------------
+  -- 4. Highlight colors
+  ------------------------------------------------------------
+  {
+    "brenoprata10/nvim-highlight-colors",
+    event = "BufReadPre",
+    opts = {
+      render = "background",
+      enable_hex = true,
+      enable_tailwind = true,
+    },
+  },
+
+  ------------------------------------------------------------
+  -- 5. Telescope (Core navigation with Hidden files focus)
+  ------------------------------------------------------------
+  {
+    "nvim-telescope/telescope.nvim",
+    dependencies = {
+      { "nvim-telescope/telescope-fzf-native.nvim", build = "make" },
+      "nvim-telescope/telescope-file-browser.nvim",
+      "debugloop/telescope-undo.nvim", -- Visual Undo history
+    },
+    keys = {
+      { "<leader>ff", function() require("telescope.builtin").find_files({ hidden = true }) end, desc = "Find files" },
+      { "<leader>fg", function() require("telescope.builtin").live_grep({ additional_args = { "--hidden" } }) end, desc = "Live grep" },
+      { "<leader>fu", "<cmd>Telescope undo<cr>", desc = "Telescope undo" },
+      -- Keep your other keymaps as they are...
+    },
+    config = function(_, opts)
+      local telescope = require("telescope")
+      opts.defaults = vim.tbl_deep_extend("force", opts.defaults or {}, {
+        prompt_prefix = "   ",
+        selection_caret = "❯ ",
+        sorting_strategy = "ascending",
+        layout_config = { prompt_position = "top" },
+        winblend = 0,
+      })
+      telescope.setup(opts)
+      pcall(telescope.load_extension, "fzf")
+      pcall(telescope.load_extension, "undo")
+      pcall(telescope.load_extension, "file_browser")
+    end,
+  },
+
+  ------------------------------------------------------------
+  -- 6. Buffer cleanup
+  ------------------------------------------------------------
+  {
+    "kazhala/close-buffers.nvim",
+    event = "VeryLazy",
+    keys = {
+      { "<leader>bh", function() require("close_buffers").delete({ type = "hidden" }) end, desc = "Close hidden buffers" },
+    },
+  },
+
+  ------------------------------------------------------------
+  -- 7. Completion UI tweaks (Blink.cmp)
+  ------------------------------------------------------------
+  {
+    "saghen/blink.cmp",
+    opts = {
+      completion = {
+        menu = { winblend = vim.o.pumblend },
       },
     },
   },
-},
-
 }
