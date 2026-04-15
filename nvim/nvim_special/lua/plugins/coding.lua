@@ -1,10 +1,22 @@
+-- code.lua
+-- Optimized for Yusuf (Eng. Joe) | CP, DAP, & Markdown Mastery
+-- No mouse. Pure performance.
+
 return {
   ------------------------------------------------------------
-  -- 1. Competitest
+  -- 1. CompetiTest: Competitive Programming Beast
   ------------------------------------------------------------
   {
     "xeluxee/competitest.nvim",
     dependencies = "MunifTanjim/nui.nvim",
+    keys = {
+      { "<leader>rc", "<cmd>CompetiTest receive contest<CR>", desc = "Receive Contest" },
+      { "<leader>rp", "<cmd>CompetiTest receive problem<CR>", desc = "Receive Problem" },
+      { "<leader>rr", "<cmd>CompetiTest run<CR>", desc = "Run Code" },
+      { "<leader>ra", "<cmd>CompetiTest add_testcase<CR>", desc = "Add Testcase" },
+      { "<leader>re", "<cmd>CompetiTest edit_testcase<CR>", desc = "Edit Testcase" },
+      { "<leader>rt", "<cmd>CompetiTest show_ui<CR>", desc = "Show Testcases UI" },
+    },
     config = function()
       require("competitest").setup({
         local_config_file_name = ".competitest.lua",
@@ -102,8 +114,8 @@ return {
       }
 
       -- Visual signs for Breakpoints (Hacker Style)
-      vim.fn.sign_define("DapBreakpoint", { text = "󰏃", texthl = "DiagnosticError" })
-      vim.fn.sign_define("DapStopped", { text = "󰁕", texthl = "DiagnosticInfo" })
+      vim.fn.sign_define("DapBreakpoint", { text = "≤░Åâ", texthl = "DiagnosticError" })
+      vim.fn.sign_define("DapStopped", { text = "≤░üò", texthl = "DiagnosticInfo" })
     end,
     keys = {
       { "<leader>db", function() require("dap").toggle_breakpoint() end, desc = "Toggle Breakpoint" },
@@ -118,6 +130,9 @@ return {
   ------------------------------------------------------------
   -- 3. Render-Markdown: Obsidian Experience in Neovim
   ------------------------------------------------------------
+  ------------------------------------------------------------
+  -- 3. Render-Markdown: Obsidian Experience in Neovim
+  ------------------------------------------------------------
   {
     "MeanderingProgrammer/render-markdown.nvim",
     dependencies = { "nvim-treesitter/nvim-treesitter", "nvim-tree/nvim-web-devicons" },
@@ -125,21 +140,22 @@ return {
     opts = {
       heading = {
         sign = false,
-        icons = { "󰲡 ", "󰲣 ", "󰲥 ", "󰲧 ", "󰲩 ", "󰲫 " },
+        icons = { "≤░▓í ", "≤░▓ú ", "≤░▓Ñ ", "≤░▓º ", "≤░▓⌐ ", "≤░▓½ " },
       },
       code = {
         sign = false,
         width = "block",
         right_pad = 2,
       },
+
       callout = {
-        note = { raw = '[!NOTE]', rendered = '󰋽 Note', highlight = 'RenderMarkdownInfo' },
-        todo = { raw = '[!TODO]', rendered = '󰄱 Todo', highlight = 'RenderMarkdownWarn' },
-        warning = { raw = '[!WARNING]', rendered = ' Warning', highlight = 'RenderMarkdownWarn' },
+        note = { raw = '[!NOTE]', rendered = '≤░ï╜ Note', highlight = 'RenderMarkdownInfo' },
+        todo = { raw = '[!TODO]', rendered = '≤░ä▒ Todo', highlight = 'RenderMarkdownWarn' },
+        warning = { raw = '[!WARNING]', rendered = '∩ü▒ Warning', highlight = 'RenderMarkdownWarn' },
       },
       checkbox = {
-        unchecked = { raw = '[ ]', rendered = '󰄱 ', highlight = 'RenderMarkdownUnchecked' },
-        checked = { raw = '[x]', rendered = '󰱒 ', highlight = 'RenderMarkdownChecked' },
+        unchecked = { raw = '[ ]', rendered = '≤░ä▒ ', highlight = 'RenderMarkdownUnchecked' },
+        checked = { raw = '[x]', rendered = '≤░▒Æ ', highlight = 'RenderMarkdownChecked' },
       },
     },
   },
