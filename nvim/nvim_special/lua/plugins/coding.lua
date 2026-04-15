@@ -1,3 +1,11 @@
+return {
+  ------------------------------------------------------------
+  -- 1. Competitest
+  ------------------------------------------------------------
+  {
+    "xeluxee/competitest.nvim",
+    dependencies = "MunifTanjim/nui.nvim",
+    config = function()
       require("competitest").setup({
         local_config_file_name = ".competitest.lua",
         received_files_extension = "cpp",
@@ -108,9 +116,6 @@
   },
 
   ------------------------------------------------------------
-  -- 3. Render-Markdown: Obsidian Experience in Neovim
-  ------------------------------------------------------------
-------------------------------------------------------------
   -- 3. Render-Markdown: Obsidian Experience in Neovim
   ------------------------------------------------------------
   {
