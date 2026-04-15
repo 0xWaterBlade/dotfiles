@@ -114,8 +114,8 @@ return {
       }
 
       -- Visual signs for Breakpoints (Hacker Style)
-      vim.fn.sign_define("DapBreakpoint", { text = "≤░Åâ", texthl = "DiagnosticError" })
-      vim.fn.sign_define("DapStopped", { text = "≤░üò", texthl = "DiagnosticInfo" })
+      vim.fn.sign_define("DapBreakpoint", { text = "󰏃", texthl = "DiagnosticError" })
+      vim.fn.sign_define("DapStopped", { text = "󰁕", texthl = "DiagnosticInfo" })
     end,
     keys = {
       { "<leader>db", function() require("dap").toggle_breakpoint() end, desc = "Toggle Breakpoint" },
@@ -140,7 +140,7 @@ return {
     opts = {
       heading = {
         sign = false,
-        icons = { "≤░▓í ", "≤░▓ú ", "≤░▓Ñ ", "≤░▓º ", "≤░▓⌐ ", "≤░▓½ " },
+        icons = { "󰲡 ", "󰲣 ", "󰲥 ", "󰲧 ", "󰲩 ", "󰲫 " },
       },
       code = {
         sign = false,
@@ -149,13 +149,13 @@ return {
       },
 
       callout = {
-        note = { raw = '[!NOTE]', rendered = '≤░ï╜ Note', highlight = 'RenderMarkdownInfo' },
-        todo = { raw = '[!TODO]', rendered = '≤░ä▒ Todo', highlight = 'RenderMarkdownWarn' },
-        warning = { raw = '[!WARNING]', rendered = '∩ü▒ Warning', highlight = 'RenderMarkdownWarn' },
+        note = { raw = '[!NOTE]', rendered = '󰋽 Note', highlight = 'RenderMarkdownInfo' },
+        todo = { raw = '[!TODO]', rendered = '󰄱 Todo', highlight = 'RenderMarkdownWarn' },
+        warning = { raw = '[!WARNING]', rendered = ' Warning', highlight = 'RenderMarkdownWarn' },
       },
       checkbox = {
-        unchecked = { raw = '[ ]', rendered = '≤░ä▒ ', highlight = 'RenderMarkdownUnchecked' },
-        checked = { raw = '[x]', rendered = '≤░▒Æ ', highlight = 'RenderMarkdownChecked' },
+        unchecked = { raw = '[ ]', rendered = '󰄱 ', highlight = 'RenderMarkdownUnchecked' },
+        checked = { raw = '[x]', rendered = '󰱒 ', highlight = 'RenderMarkdownChecked' },
       },
     },
   },
