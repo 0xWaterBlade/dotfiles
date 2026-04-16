@@ -28,6 +28,8 @@ return {
         received_problems_path = "$(HOME)/Competitive Programming/$(JUDGE)/$(CONTEST)/$(PROBLEM).$(FEXT)",
         received_contests_directory = "$(HOME)/Competitive Programming/$(JUDGE)/$(CONTEST)",
         testcases_use_single_file = true,
+        ask_after_receive = false,
+        ask_after_copy = false,
 
         ------------------------------------------------------------
         -- 5. Template Preprocessing (Time Format 12h Fix)
