@@ -25,6 +25,8 @@ return {
         received_problems_prompt_path = false,
         received_contests_prompt_directory = false,
         received_contests_prompt_extension = false,
+        prompt_for_file_creation = false,
+        open_received_contests = true,
           
         template_file = {
           cpp = vim.fn.expand("~/.config/nvim/template/CPP.cpp"),
