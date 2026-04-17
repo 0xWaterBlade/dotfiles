@@ -21,6 +21,11 @@ return {
       require("competitest").setup({
         local_config_file_name = ".competitest.lua",
         received_files_extension = "cpp",
+          
+        received_problems_prompt_path = false,
+        received_contests_prompt_directory = false,
+        received_contests_prompt_extension = false,
+          
         template_file = {
           cpp = vim.fn.expand("~/.config/nvim/template/CPP.cpp"),
         },
@@ -28,8 +33,6 @@ return {
         received_problems_path = "$(HOME)/Competitive Programming/$(JUDGE)/$(CONTEST)/$(PROBLEM).$(FEXT)",
         received_contests_directory = "$(HOME)/Competitive Programming/$(JUDGE)/$(CONTEST)",
         testcases_use_single_file = true,
-        ask_after_receive = false,
-        ask_after_copy = false,
 
         ------------------------------------------------------------
         -- 5. Template Preprocessing (Time Format 12h Fix)
