@@ -251,7 +251,7 @@ return {
         { "location", color = { fg = "#7dcfff" }, padding = { left = 0, right = 1 } },
         {
           function()
-            return " " .. os.date("%I:%M %p")
+            return " " .. os.date("%I:%M:%S %p")
           end,
           separator = { left = "", right = "" },
           color = { bg = "#7dcfff", fg = "#15161e", gui = "bold" },
