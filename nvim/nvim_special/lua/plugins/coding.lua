@@ -44,7 +44,7 @@ return {
           res = res:gsub("%$%(CONTEST%)", info.contest or "Unknown Contest")
           res = res:gsub("%$%(JUDGE%)", info.judge or "Unknown Judge")
           res = res:gsub("%$%(URL%)", info.url or "Unknown URL")
-          res = res:gsub("%$%(DATE%)", os.date("%Y-%m-%d %I:%M:%S %p"))
+          res = res:gsub("%$%(CUSTOM_DATE%)", os.date("%Y-%m-%d %I:%M:%S %p"))
           res = res:gsub("%$%(TIMELIM%)", (info.time_limit and (info.time_limit .. " ms")) or "N/A")
           res = res:gsub("%$%(MEMLIM%)", (info.memory_limit and (info.memory_limit .. " MB")) or "N/A")
           return res
