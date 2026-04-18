@@ -23,7 +23,7 @@ map("n", "<leader>D", '"_D')
 map("v", "<leader>d", '"_d')
 map("v", "<leader>D", '"_D')
 vim.keymap.set({ "n", "v" }, "<leader>ch", function() require("plugins.hsl").replace_hex_with_hsl() end, { desc = "Convert Hex to HSL" })
-
+vim.keymap.set("n", "<leader>ro", "<cmd>w | split | terminal g++ % -o %< -lGL -lGLU -lglut && ./%<<CR>i", { desc = "Compile & Run OpenGL" })
 map("n", "<leader>c", '"_c')
 map("n", "<leader>C", '"_C')
 map("v", "<leader>c", '"_c')
