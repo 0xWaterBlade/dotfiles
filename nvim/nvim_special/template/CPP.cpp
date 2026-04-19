@@ -4,7 +4,7 @@
 // URL: $(URL)
 // Memory Limit: $(MEMLIM)
 // Time Limit: $(TIMELIM)
-// Start: $(CUSTOM_DATE)
+// Start: __DATE__
 //
 #include <bits/stdc++.h>
 using namespace std;
