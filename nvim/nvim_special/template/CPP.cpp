@@ -4,7 +4,7 @@
 // URL: $(URL)
 // Memory Limit: $(MEMLIM)
 // Time Limit: $(TIMELIM)
-// Start: $(DATE)
+// Start: {{DATE}}
 //
 #include <bits/stdc++.h>
 using namespace std;
