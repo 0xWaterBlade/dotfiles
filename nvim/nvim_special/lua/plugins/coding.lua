@@ -6,7 +6,7 @@ return {
   ------------------------------------------------------------
   -- 1. CompetiTest: Competitive Programming Beast
   ------------------------------------------------------------
-  {
+ {
     "xeluxee/competitest.nvim",
     dependencies = "MunifTanjim/nui.nvim",
     keys = {
@@ -21,13 +21,13 @@ return {
       require("competitest").setup({
         local_config_file_name = ".competitest.lua",
         received_files_extension = "cpp",
-          
+
         received_problems_prompt_path = false,
         received_contests_prompt_directory = false,
         received_contests_prompt_extension = false,
         prompt_for_file_creation = false,
         open_received_contests = true,
-          
+
         template_file = {
           cpp = vim.fn.expand("~/.config/nvim/template/CPP.cpp"),
         },
@@ -44,7 +44,7 @@ return {
           res = res:gsub("%$%(CONTEST%)", info.contest or "Unknown Contest")
           res = res:gsub("%$%(JUDGE%)", info.judge or "Unknown Judge")
           res = res:gsub("%$%(URL%)", info.url or "Unknown URL")
-          res = res:gsub("%$%(DATE%)", os.date("%Y-%m-%d %I:%M:%S %p"))
+          res = res:gsub("%$%(DATE%)", os.date("%d/%m/%Y @ %I:%M:%S %p"))
           res = res:gsub("%$%(TIMELIM%)", (info.time_limit and (info.time_limit .. " ms")) or "N/A")
           res = res:gsub("%$%(MEMLIM%)", (info.memory_limit and (info.memory_limit .. " MB")) or "N/A")
           return res
@@ -64,6 +64,25 @@ return {
           },
         },
         run_command = { cpp = { exec = "./$(FNOEXT)" } },
+      })
+    ------------------------------------------------------------
+      -- ⚡ Neovim Sniper: The ultimate fix for 12-hour format
+      ------------------------------------------------------------
+      vim.api.nvim_create_autocmd({ "BufEnter" }, {
+        pattern = "*.cpp",
+        callback = function()
+          local buf = vim.api.nvim_get_current_buf()
+          local lines = vim.api.nvim_buf_get_lines(buf, 0, 15, false)
+          
+          for i, line in ipairs(lines) do
+            if line:match("{{DATE}}") then
+              local new_line = line:gsub("{{DATE}}", os.date("%d/%m/%Y @ %I:%M:%S %p"))
+              vim.api.nvim_buf_set_lines(buf, i - 1, i, false, { new_line })
+              vim.cmd("silent! write")
+              break
+            end
+          end
+        end,
       })
     end,
   },
