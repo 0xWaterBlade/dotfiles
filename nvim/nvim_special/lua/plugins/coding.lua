@@ -6,7 +6,7 @@ return {
   ------------------------------------------------------------
   -- 1. CompetiTest: Competitive Programming Beast
   ------------------------------------------------------------
- {
+  {
     "xeluxee/competitest.nvim",
     dependencies = "MunifTanjim/nui.nvim",
     keys = {
@@ -37,19 +37,6 @@ return {
         received_contests_directory = "$(HOME)/Competitive Programming/$(JUDGE)/$(CONTEST)",
         testcases_use_single_file = true,
 
-        ------------------------------------------------------------
-        -- 5. Template Preprocessing (Time Format 12h Fix)
-        ------------------------------------------------------------
-        template_preprocess = function(content, info)
-          local res = content
-          res = res:gsub("%$%(CONTEST%)", info.contest or "Unknown Contest")
-          res = res:gsub("%$%(JUDGE%)", info.judge or "Unknown Judge")
-          res = res:gsub("%$%(URL%)", info.url or "Unknown URL")
-          res = res:gsub("%$%(DATE%)", os.date("%d/%m/%Y @ %I:%M:%S %p"))
-          res = res:gsub("%$%(TIMELIM%)", (info.time_limit and (info.time_limit .. " ms")) or "N/A")
-          res = res:gsub("%$%(MEMLIM%)", (info.memory_limit and (info.memory_limit .. " MB")) or "N/A")
-          return res
-        end,
         
         -- Better UI for testcases
         testcases_ui = {
@@ -154,9 +141,6 @@ return {
     },
   },
 
-  ------------------------------------------------------------
-  -- 3. Render-Markdown: Obsidian Experience in Neovim
-  ------------------------------------------------------------
   ------------------------------------------------------------
   -- 3. Render-Markdown: Obsidian Experience in Neovim
   ------------------------------------------------------------
