@@ -15,6 +15,7 @@ return {
       { "<leader>rr", "<cmd>CompetiTest run<CR>", desc = "Run Code" },
       { "<leader>ra", "<cmd>CompetiTest add_testcase<CR>", desc = "Add Testcase" },
       { "<leader>re", "<cmd>CompetiTest edit_testcase<CR>", desc = "Edit Testcase" },
+      { "<leader>rd", "<cmd>CompetiTest delete_testcase<CR>", desc = "Delete Testcase" },
       { "<leader>rt", "<cmd>CompetiTest show_ui<CR>", desc = "Show Testcases UI" },
     },
     config = function()
