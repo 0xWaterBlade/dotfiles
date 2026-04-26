@@ -16,7 +16,7 @@ return {
       { "<leader>ra", "<cmd>CompetiTest add_testcase<CR>", desc = "Add Testcase" },
       { "<leader>re", "<cmd>CompetiTest edit_testcase<CR>", desc = "Edit Testcase" },
       { "<leader>rd", "<cmd>CompetiTest delete_testcase<CR>", desc = "Delete Testcase" },
-      { "<leader>rt", "<cmd>CompetiTest show_ui<CR>", desc = "Show Testcases UI" },
+      { "<leader>rt", "<cmd>CompetiTest show_ui<CR>", desc = "Show Results UI" },
     },
     config = function()
       require("competitest").setup({
