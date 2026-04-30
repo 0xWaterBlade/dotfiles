@@ -35,6 +35,17 @@ alias discord="bash ~/.config/tmux/scripts/discord_bridge.sh"
 alias reload='source ~/.bashrc && echo "🚀 Bashrc Reloaded!"'
 alias cls='clear'
 
+# 🔥 NEW: The Holy Trinity (bat, eza)
+# Bat (Better Cat)
+alias cat='batcat --style=plain'
+alias bat='batcat'
+
+# Eza (Better LS with icons)
+alias ls='eza --icons --group-directories-first'
+alias ll='eza -alF --icons --group-directories-first --header'
+alias la='eza -A --icons --group-directories-first'
+alias tree='eza --tree --icons'
+
 # ==========================================
 # 3. DEFAULT UBUNTU SETTINGS (CLEANED)
 # ==========================================
@@ -45,21 +56,10 @@ HISTFILESIZE=2000
 shopt -s checkwinsize
 [ -x /usr/bin/lesspipe ] && eval "$(SHELL=/bin/sh lesspipe)"
 
-# Color Support & GRC (Colorize command outputs)
-if [ -x /usr/bin/dircolors ]; then
-  test -r ~/.dircolors && eval "$(dircolors -b ~/.dircolors)" || eval "$(dircolors -b)"
-  alias ls='ls --color=auto'
-  alias grep='grep --color=auto'
-fi
-
 # Enable GRC for colored outputs
 if [ -f /etc/profile.d/grc.bashrc ]; then
   source /etc/profile.d/grc.bashrc
 fi
-
-alias ll='ls -alF'
-alias la='ls -A'
-alias l='ls -CF'
 
 # Bash Completion
 if ! shopt -oq posix; then
@@ -77,6 +77,9 @@ export PATH="$PATH:/opt/nvim-linux64/bin"
 
 # Starship Prompt
 eval "$(starship init bash)"
+
+# Zoxide (Better CD) - Initialization
+eval "$(zoxide init bash)"
 
 # Clean start for tmux without crashing the server
 if command -v tmux &>/dev/null && [ -z "$TMUX" ]; then
