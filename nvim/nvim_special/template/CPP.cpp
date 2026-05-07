@@ -34,17 +34,15 @@ template <typename T> istream &operator>>(istream &input, vector<T> &data) {
     input >> x;
   return input;
 }
-template <typename T>
-ostream &operator<<(ostream &output, const vector<T> &data) {
 
+template <typename T> ostream &operator<<(ostream &output, const vector<T> &data) {
   for (const T &x : data)
     output << x << " ";
   return output;
 }
 
-void solve() {
+void solve() {}
 
-}
 int32_t main() {
 
   //  freopen("whereami.in", "r", stdin);
