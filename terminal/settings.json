@@ -9,7 +9,7 @@
     "focusFollowMouse": true,
     "initialCols": 120,
     "initialRows": 35,
-    "keybindings": 
+    "keybindings":
     [
         {
             "id": "Terminal.MoveFocusLeft",
@@ -56,22 +56,22 @@
             "keys": "alt+shift+down"
         }
     ],
-    "newTabMenu": 
+    "newTabMenu":
     [
         {
             "type": "remainingProfiles"
         }
     ],
-    "profiles": 
+    "profiles":
     {
-        "defaults": 
+        "defaults":
         {
             "antialiasingMode": "cleartype",
             "bellStyle": "none",
             "colorScheme": "Catppuccin Mocha",
             "cursorShape": "bar",
             "useAtlasEngine": true,
-            "font": 
+            "font":
             {
                 "face": "JetBrainsMono Nerd Font",
                 "size": 11,
@@ -82,7 +82,7 @@
             "padding": "10,10,10,10",
             "useAcrylic": true
         },
-        "list": 
+        "list":
         [
             {
                 "colorScheme": "Catppuccin Mocha",
@@ -92,7 +92,8 @@
                 "hidden": false,
                 "icon": "C:\\Users\\flix8\\OneDrive\\Documents\\Icons\\cmd.png",
                 "name": "Hacker CMD",
-                "tabTitle": "CMD"
+                "tabTitle": "CMD",
+                "tabColor": "#A6E3A1"
             },
             {
                 "colorScheme": "Red Alert",
@@ -100,15 +101,17 @@
                 "guid": "{11111111-1111-1111-1111-111111111111}",
                 "icon": "C:\\Users\\flix8\\OneDrive\\Documents\\Icons\\attack.png",
                 "name": "\ud83d\udea9 Red Team Ops",
-                "tabTitle": "\ud83d\udea9 ATTACK"
+                "tabTitle": "\ud83d\udea9 ATTACK",
+                "tabColor": "#CC0000"
             },
             {
                 "colorScheme": "Kali Dark",
-                "commandline": "ssh kali@192.168.12.128",
+                "commandline": "ssh kali-vm",
                 "guid": "{22222222-2222-2222-2222-222222222222}",
                 "icon": "C:\\Users\\flix8\\OneDrive\\Documents\\Icons\\linux.png",
                 "name": "Kali Linux (SSH)",
-                "tabTitle": "Kali VM"
+                "tabTitle": "Kali VM",
+                "tabColor": "#00FF00"
             },
             {
                 "colorScheme": "Solarized Dark Pro",
@@ -117,7 +120,8 @@
                 "hidden": false,
                 "icon": "C:\\Users\\flix8\\OneDrive\\Documents\\Icons\\git.png",
                 "name": "Git Bash",
-                "tabTitle": "GIT"
+                "tabTitle": "GIT",
+                "tabColor": "#B58900"
             },
             {
                 "guid": "{61c54bbd-c2c6-5271-96e7-009a87ff44bf}",
@@ -129,7 +133,8 @@
                 "hidden": false,
                 "name": "Ubuntu",
                 "source": "CanonicalGroupLimited.Ubuntu_79rhkp1fndgsc",
-                "startingDirectory": "//wsl$/Ubuntu/home/yusuf"
+                "startingDirectory": "//wsl$/Ubuntu/home/yusuf",
+                "tabColor": "#89B4FA"
             },
             {
                 "guid": "{2c4de342-38b7-51cf-b940-2309a097f518}",
@@ -139,7 +144,7 @@
             }
         ]
     },
-    "schemes": 
+    "schemes":
     [
         {
             "background": "#1E1E2E",
